@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed, watch, nextTick } from 'vue'
+import { ref, onMounted, onUnmounted, computed, watch, nextTick, defineAsyncComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useResizeObserver } from '@vueuse/core'
 import { Menu, X, ChevronUp, ArrowLeft, Home } from 'lucide-vue-next'
 import ThemeToggle from './ThemeToggle.vue'
 import { clearSavedScrollPosition } from '../composables/useScrollPosition'
+import { isChristmasSeason } from '../composables/useChristmas'
+
+const ChristmasLights = defineAsyncComponent(() => import('./xmas/ChristmasLights.vue'))
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -142,7 +145,7 @@ const scrollToSection = (id: string) => {
 <template>
   <div class="fixed top-0 inset-x-0 z-50 flex justify-center px-3 pt-3 md:pt-4 pointer-events-none">
     <nav
-      class="nav-pill pointer-events-auto flex items-center gap-1 rounded-full border backdrop-blur-xl transition-all duration-500 ease-out"
+      class="nav-pill relative pointer-events-auto flex items-center gap-1 rounded-full border backdrop-blur-xl transition-all duration-500 ease-out"
       :class="isScrolled ? 'px-2 py-1.5 gap-1 shadow-lg' : 'px-3 py-2 gap-2 shadow-sm'">
       <button
         @click="isBlogPostPage ? navigateToBlog() : isBlogPage ? navigateToHome() : (isMenuOpen = !isMenuOpen)"
@@ -211,6 +214,7 @@ const scrollToSection = (id: string) => {
 
         <ThemeToggle />
       </div>
+      <ChristmasLights v-if="isChristmasSeason" />
     </nav>
   </div>
 

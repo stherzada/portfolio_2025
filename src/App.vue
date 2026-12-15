@@ -7,9 +7,11 @@ import TerminalOverlay from './components/TerminalOverlay.vue'
 import { useKonami } from './composables/useKonami'
 import { isTerminalOpen, useTerminalTrigger } from './composables/useTerminal'
 import { destroyCharacter } from './composables/useDestroyMode'
+import { isChristmasSeason, isSnowVisible, useChristmasCode } from './composables/useChristmas'
 
 // Easter egg (`sudo rm -rf /` in the terminal): only downloaded when triggered.
 const DestroyMode = defineAsyncComponent(() => import('./components/DestroyMode.vue'))
+const SnowFall = defineAsyncComponent(() => import('./components/xmas/SnowFall.vue'))
 
 const route = useRoute()
 const isAdminRoute = computed(() => route.path.startsWith('/admin'))
@@ -20,6 +22,7 @@ const hideChrome = computed(() => isAdminRoute.value || isNotFound.value)
 
 useKonami()
 useTerminalTrigger()
+if (isChristmasSeason) useChristmasCode()
 </script>
 
 <template>
@@ -36,5 +39,6 @@ useTerminalTrigger()
     <Footer v-if="!hideChrome" />
     <TerminalOverlay v-if="isTerminalOpen" />
     <DestroyMode v-if="destroyCharacter" :character="destroyCharacter" />
+    <SnowFall v-if="isSnowVisible" />
   </div>
 </template>

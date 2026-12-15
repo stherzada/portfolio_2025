@@ -6,6 +6,7 @@ import { X } from 'lucide-vue-next'
 import { closeTerminal } from '@/composables/useTerminal'
 import { triggerParticleBurst } from '@/composables/useParticleBurst'
 import { startDestroyMode } from '@/composables/useDestroyMode'
+import { isChristmasSeason, letItSnow } from '@/composables/useChristmas'
 import { clearSavedScrollPosition } from '@/composables/useScrollPosition'
 import { experiences } from '@/data/experience'
 import { commitHash, formatMonth, sortedExperiences } from '@/utils/career'
@@ -90,6 +91,22 @@ function printCareerLog() {
   }
 }
 
+const XMAS_TREE = [
+  '        *',
+  '       /.\\',
+  "      /..'\\",
+  "      /'.'\\",
+  "     /.''.'\\",
+  "     /.'.'.\\",
+  "    /'.''.'.\\",
+  '    ^^^[_]^^^',
+].join('\n')
+
+function isXmasCommand(input: string): boolean {
+  const normalized = input.toLowerCase().replace(/[\s!]+/g, ' ').trim()
+  return normalized === 'ho ho ho' || normalized === 'xmas' || normalized === 'natal'
+}
+
 function runCommand(raw: string) {
   const trimmed = raw.trim()
   if (!trimmed) return
@@ -102,7 +119,7 @@ function runCommand(raw: string) {
   const argLine = rest.join(' ')
 
   if (cmd === 'help') {
-    pushLine('output', t('terminal.help'))
+    pushLine('output', t('terminal.help') + (isChristmasSeason ? ', ho ho ho' : ''))
   } else if (cmd === 'whoami') {
     pushLine('output', `${t('about.title')} — ${t('about.role')}`)
     pushLine('output', t('about.description'))
@@ -139,6 +156,11 @@ function runCommand(raw: string) {
     setTimeout(() => {
       window.location.href = 'mailto:contatostherzada@gmail.com'
     }, 900)
+  } else if (isChristmasSeason && isXmasCommand(trimmed)) {
+    pushLine('output', XMAS_TREE)
+    pushLine('output', t('terminal.xmas.greeting'))
+    pushLine('output', t('terminal.xmas.snow'))
+    letItSnow()
   } else if (cmd === 'exit' || cmd === 'quit') {
     closeTerminal()
   } else {

@@ -106,6 +106,10 @@ const messages = {
                 removing: "rm: removing '/' ...",
                 deleted: 'deleted: /home, /css, /layout, /dignity',
                 awake: 'Just kidding. Something woke up. RUN.'
+            },
+            xmas: {
+                greeting: 'Ho ho ho! Merry Christmas and a happy new year 🎄',
+                snow: 'let it snow...'
             }
         },
         destroy: {
@@ -228,6 +232,10 @@ const messages = {
                 removing: "rm: removendo '/' ...",
                 deleted: 'removido: /home, /css, /layout, /dignidade',
                 awake: 'Brincadeira. Algo acordou. CORRE.'
+            },
+            xmas: {
+                greeting: 'Ho ho ho! Feliz Natal e um próspero ano novo 🎄',
+                snow: 'deixa nevar...'
             }
         },
         destroy: {

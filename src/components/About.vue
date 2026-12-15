@@ -9,10 +9,12 @@ import SpotifyNowPlaying from './SpotifyNowPlaying.vue'
 import TwitchLiveStatus from './TwitchLiveStatus.vue'
 import photoAvif from '../assets/photo-no-bg.avif'
 import photoPng from '../assets/photo-no-bg.png'
+import { isChristmasSeason } from '../composables/useChristmas'
 
 const { t } = useI18n()
 
 const AsciiDragons = defineAsyncComponent(() => import('./AsciiDragons.vue'))
+const SantaHat = defineAsyncComponent(() => import('./xmas/SantaHat.vue'))
 const showDragons = ref(false)
 const textRef = ref<HTMLElement | null>(null)
 const contentRef = ref<HTMLElement | null>(null)
@@ -72,16 +74,20 @@ const scrollToNext = () => {
                     <Links />
                 </div>
                 <div class="flex flex-col items-center gap-5 order-1 lg:order-2" v-reveal="{ delay: 0.2 }">
-                    <div class="relative w-56 h-56 lg:w-72 lg:h-72 rounded-3xl overflow-hidden">
-                        <AnimatedCircle />
-                        <!-- AVIF is ~21 KB vs ~155 KB for the PNG fallback. -->
-                        <picture class="contents">
-                            <source :srcset="photoAvif" type="image/avif" />
-                            <img :src="photoPng" alt="Sthefany Sther" fetchpriority="high" width="288" height="288"
-                                @load="loadPhotoAlpha" @mousemove="onPhotoMove" @mouseleave="photoColored = false"
-                                class="w-full h-full object-cover transition-all duration-300 ease-in-out filter relative z-20"
-                                :class="photoColored ? 'grayscale-0' : 'grayscale'" />
-                        </picture>
+                    <!-- Outer box unclipped so the Christmas hat can stick out over the top. -->
+                    <div class="relative w-56 h-56 lg:w-72 lg:h-72">
+                        <div class="relative w-full h-full rounded-3xl overflow-hidden">
+                            <AnimatedCircle />
+                            <!-- AVIF is ~21 KB vs ~155 KB for the PNG fallback. -->
+                            <picture class="contents">
+                                <source :srcset="photoAvif" type="image/avif" />
+                                <img :src="photoPng" alt="Sthefany Sther" fetchpriority="high" width="288" height="288"
+                                    @load="loadPhotoAlpha" @mousemove="onPhotoMove" @mouseleave="photoColored = false"
+                                    class="w-full h-full object-cover transition-all duration-300 ease-in-out filter relative z-20"
+                                    :class="photoColored ? 'grayscale-0' : 'grayscale'" />
+                            </picture>
+                        </div>
+                        <SantaHat v-if="isChristmasSeason" :colored="photoColored" />
                     </div>
                     <SpotifyNowPlaying />
                     <TwitchLiveStatus />
